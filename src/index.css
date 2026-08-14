@@ -1,0 +1,64 @@
+@import "tailwindcss";
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html,
+body,
+#root {
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  background: #050505;
+  color: white;
+  font-family: Inter, sans-serif;
+}
+
+/* Hide scrollbar everywhere */
+body::-webkit-scrollbar {
+  display: none;
+}
+
+body {
+  -ms-overflow-style: none;  /* IE & Edge */
+  scrollbar-width: none;     /* Firefox */
+}
+/* =========================================================
+   ABOUT PAGE — FORMAL CONTENT FRAME
+   ========================================================= */
+
+.about-page {
+  --about-gutter: clamp(40px, 8vw, 140px);
+}
+
+/* Every About section gets the same editorial frame */
+.about-page > section {
+  padding-left: var(--about-gutter);
+  padding-right: var(--about-gutter);
+  box-sizing: border-box;
+}
+
+/* Keep the actual content inside a controlled width */
+.about-page > section > div {
+  width: 100%;
+  max-width: 1440px;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+/* Prevent large typography from touching the viewport */
+.about-page h1,
+.about-page h2,
+.about-page p {
+  max-width: 100%;
+}
+
+/* Mobile breathing room */
+@media (max-width: 640px) {
+  .about-page {
+    --about-gutter: 28px;
+  }
+}
